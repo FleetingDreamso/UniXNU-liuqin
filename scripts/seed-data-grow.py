@@ -96,6 +96,9 @@ def main():
     logical, extents = packed_ramdisk.regions(blob)
     if target <= logical:
         sys.exit(f'The seed already holds {logical // GIB} GiB; growing needs a larger size')
+    # A seed can be prepared before any build step has run: the build/ scratch
+    # directory does not exist in a fresh checkout, so create it here.
+    (ROOT / 'build').mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='data-grow-', dir=str(ROOT / 'build')) as scratch:
         raw = Path(scratch) / 'seed.raw'
         with raw.open('wb') as handle:

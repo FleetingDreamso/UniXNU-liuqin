@@ -265,5 +265,6 @@ jobs:
             echo "| release (kernel, package, firmware, payload, boot.img) | ${{ steps.release.outcome }} |"
             echo "| kernel only | ${{ steps.kernel.outcome }} |"
             echo
-            xcodebuild -version | head -n 1
+            xcodebuild -version > "$RUNNER_TEMP/xcode-version.txt"
+            head -n 1 "$RUNNER_TEMP/xcode-version.txt"
           } >> "$GITHUB_STEP_SUMMARY"
