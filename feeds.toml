@@ -69,3 +69,9 @@ kind = "refer"
 git = "https://github.com/apple-oss-distributions/IOStorageFamily.git"
 ref = "main"
 commit = "e45fbe30a7879e0b16e26dddb78538f1b00e0bff"
+
+# Board SoC layer (vendored SM8475 common support in this repository).
+[[source]]
+name = "sm8475"
+kind = "soc"
+local = "soc/sm8475"
