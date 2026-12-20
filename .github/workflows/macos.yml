@@ -160,6 +160,14 @@ jobs:
           ./unixnu status --json -D device --os macos-27 > "$RUNNER_TEMP/status.json"
           ./unixnu status -D device --os macos-27
 
+      - name: Restore macOS Data seed
+        id: seed_cache
+        if: ${{ inputs.steps == 'full' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: out/liuqin/macos-27.3-26C5035r/liuqin_macos/runtime/data.dbr
+          key: liuqin-macos27-data-v1-${{ hashFiles('scripts/make-macos-data-seed.py', 'scripts/seed-data-grow.py', 'board.toml') }}
+
       - name: Prepare macOS installation (Data seed + root policies)
         id: prepare
         if: ${{ inputs.steps == 'full' }}
@@ -171,6 +179,13 @@ jobs:
           else
             python3 device/scripts/prepare-macos-install.py
           fi
+
+      - name: Save macOS Data seed
+        if: ${{ inputs.steps == 'full' && steps.prepare.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: out/liuqin/macos-27.3-26C5035r/liuqin_macos/runtime/data.dbr
+          key: ${{ steps.seed_cache.outputs.cache-primary-key }}
 
       - name: Build kernel, package, firmware, payload and boot.img
         id: release
